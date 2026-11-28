@@ -31,6 +31,8 @@ export interface Project {
   tagline?: string;
   tags?: string[];
   tone?: Tone;
+  /** Shows a "work in progress" badge on the card and project page */
+  status?: 'in-progress';
   /** Store / website links — App Store & Google Play URLs render as store badges */
   links?: ProjectLink[];
   /** Screenshot paths under /public. The first two also fill the hero phones. */

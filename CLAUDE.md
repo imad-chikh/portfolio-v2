@@ -67,7 +67,7 @@ src/
 
 - **Scroll reveal.** An inline script in `layout.tsx` sets `html[data-js]` before first paint. `[data-reveal]` elements are hidden only when that flag is present, so the page still works without JS. `<Reveal>` sets `data-visible` from `useInView`.
 - **Experience timeline.** The rail fills, the dot pops, and the year counts up. The current role (`end: null`, first item) gets a lime dot, a pulsing ring and a lime chip. Company logos are used when `logo` is set, otherwise the initials.
-- **Work carousel.** A full-bleed scroller aligned to the container edge, with arrow buttons on desktop and swipe on mobile. Card phone image: `project.cover ?? project.screens[0]`, falling back to the app icon as a splash, then to a striped placeholder.
+- **Work carousel.** A full-bleed scroller aligned to the container edge. Arrows (next to the title on desktop, next to the dots on phones) disable at either end; clickable dots plus an `01 / 05` counter sit under the cards (`hooks/useCarousel.ts`). Below 900px the cards nudge sideways once when the carousel first scrolls into view. Card phone image: `project.cover ?? project.screens[0]`, falling back to the app icon as a splash, then to a striped placeholder.
 - **Project page.** A full-screen sheet that slides up over the site (`ProjectPage/ProjectOverlay.tsx`). It is rendered in a portal, locks body scroll, closes on Escape, ✕ or a backdrop click, and updates `document.title`. Blocks render **only when their data exists**: hero (pill, name, summary, role/timeline/client, store badges, two phones), results band, story (problem/approach/outcome), screens gallery, features + "Built with" tags + quote, and next project. The hero title font scales to fit its longest word (container query `cqi` plus the `--longest-word` variable) so names never break mid-word.
 - **Project URLs.** The open project lives in the URL, `/work/<slug>`.
   - Opening uses `history.pushState`, switching uses `replaceState`, and closing uses `history.back()` if the project was opened in-page, or `pushState('/')` if it was a direct link.
@@ -85,17 +85,18 @@ Only `slug` and `name` are required. The optional fields are:
 - `year`, `platforms` (default "iOS + Android")
 - `tagline`, `tags[]`, `features[]`, `results[]` (`{value,label}`), `quote` (`{text,by}`)
 - `links[]` (`{href, note?, label?}`)
-- `tone`
+- `tone`, `status` (`'in-progress'` shows the badge)
 - `caseStudy{summary, role, timeline, client, problem, approach, outcome}`
 
 Current projects, in order, with their sources:
 
 | Slug | Name | Source | Notes |
 |---|---|---|---|
+| `pharma-express` | Pharma Express | Part-time | Live on the App Store and Google Play (iOS approved Nov 2026); first in the carousel; screens: nearby-pharmacies, pharmacy-route, splash, login |
 | `solvgo` | SolvGo | Freelance, field service app | `cover` is `home.webp` (map/visits); screens: welcome, home, timesheets, quote-saved |
 | `findeat` | FindEat | Client 9530-0869 Quebec Inc | Two apps, consumer and Business, with 4 store links; screens: my-qr, splash, get-started, favorites |
 | `amar-hanoutek` | 3amar 7anoutek | Freelance, Arabic-first e-commerce | `cover` is `splash.webp`; screens: home, product-details, cart, splash |
-| `pharma-express` | Pharma Express | Part-time | `platforms: 'Android · iOS in review'`; only a Play Store link; screens: nearby-pharmacies, pharmacy-route, splash, login |
+| `hoco-pro` | Hoco Pro | B2B wholesale ordering app (Flutter, iOS + Android) | `status: 'in-progress'` → road-barrier "In progress" badge; no icon or store links yet; screens are raw 920×2000 simulator shots with the STAGING ribbon painted out: home, catalogue, product-details, cart |
 
 **Experience:**
 - SlickPay (2026–now, current role)

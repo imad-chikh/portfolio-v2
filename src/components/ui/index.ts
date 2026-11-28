@@ -8,3 +8,4 @@ export { PulseDot } from './PulseDot';
 export { Reveal } from './Reveal';
 export { SectionTitle } from './SectionTitle';
 export { StoreBadge } from './StoreBadge';
+export { StatusBadge } from './StatusBadge';

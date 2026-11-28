@@ -1,5 +1,5 @@
 import type { Project } from '@/lib/types';
-import { PhoneMock, StoreBadge } from '@/components/ui';
+import { PhoneMock, StatusBadge, StoreBadge } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import styles from './ProjectPage.module.css';
 
@@ -17,7 +17,10 @@ export function ProjectHero({ project, titleId }: { project: Project; titleId: s
   return (
     <div className={cn('container', styles.hero)}>
       <div className={styles.heroText}>
-        <span className={styles.heroPill}>{pill}</span>
+        <span className={styles.heroPills}>
+          <span className={styles.heroPill}>{pill}</span>
+          <StatusBadge status={project.status} className={styles.heroStatus} />
+        </span>
         <h2 id={titleId} className={styles.heroName} style={{ ['--longest-word' as string]: longestWord }}>
           {project.name}
         </h2>
