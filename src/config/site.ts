@@ -20,8 +20,8 @@ export const site = {
 
   availability: {
     enabled: true,
-    label: 'Taking projects from November 2026',
-    shortLabel: 'Taking projects from Nov 2026',
+    label: 'Available for part-time & freelance work',
+    shortLabel: 'Open to part-time & freelance',
   },
 
   /** Primary call-to-action in the header */
