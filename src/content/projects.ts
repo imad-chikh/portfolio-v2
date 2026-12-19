@@ -3,7 +3,7 @@ import type { Project, Tone } from '@/lib/types';
 export const workIntro = { title: 'Selected work' };
 
 /** Tones cycle in this order unless a project sets its own `tone`. */
-export const projectTones: Tone[] = ['forest', 'lime', 'sand'];
+export const projectTones: Tone[] = ['forest', 'lime', 'sand', 'ink'];
 
 /**
  * Only `slug` and `name` are required. Everything else is optional and the
@@ -16,6 +16,36 @@ export const projectTones: Tone[] = ['forest', 'lime', 'sand'];
  * App icons live in /public/images/projects.
  */
 export const projects: Project[] = [
+  {
+    slug: 'pharma-express',
+    name: 'Pharma Express',
+    logo: '/images/projects/pharma-express.png',
+    screens: [
+      '/images/projects/pharma-express/nearby-pharmacies.webp',
+      '/images/projects/pharma-express/pharmacy-route.webp',
+      '/images/projects/pharma-express/splash.webp',
+      '/images/projects/pharma-express/login.webp',
+    ],
+    tagline: 'Find which nearby pharmacy has your medicine.',
+    tags: ['Flutter', 'Google Maps', 'Local notifications'],
+    links: [
+      { href: 'https://apps.apple.com/us/app/pharma-express/id6811634898' },
+      { href: 'https://play.google.com/store/apps/details?id=com.pharmaexpress.app' },
+    ],
+    features: [
+      'Find which nearby pharmacies stock a medicine',
+      'Location-based search with map integration',
+      'Medication reminders for recurring doses',
+    ],
+    caseStudy: {
+      summary:
+        'A rebuilt app that shows which nearby pharmacies stock a given medicine, with reminders for recurring doses.',
+      role: 'Part-time mobile engineer',
+      approach:
+        'Location-based search with map integration, and scheduled local notifications for reminders. Helped scope features with stakeholders.',
+      outcome: 'Owned the release: live on the App Store and Google Play.',
+    },
+  },
   {
     slug: 'solvgo',
     name: 'SolvGo',
@@ -114,31 +144,27 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'pharma-express',
-    name: 'Pharma Express',
-    logo: '/images/projects/pharma-express.png',
+    slug: 'hoco-pro',
+    name: 'Hoco Pro',
+    status: 'in-progress',
     screens: [
-      '/images/projects/pharma-express/nearby-pharmacies.webp',
-      '/images/projects/pharma-express/pharmacy-route.webp',
-      '/images/projects/pharma-express/splash.webp',
-      '/images/projects/pharma-express/login.webp',
+      '/images/projects/hoco-pro/home.webp',
+      '/images/projects/hoco-pro/catalogue.webp',
+      '/images/projects/hoco-pro/product-details.webp',
+      '/images/projects/hoco-pro/cart.webp',
     ],
-    platforms: 'Android · iOS in review',
-    tagline: 'Find which nearby pharmacy has your medicine.',
-    tags: ['Flutter', 'Google Maps', 'Local notifications'],
-    links: [{ href: 'https://play.google.com/store/apps/details?id=com.pharmaexpress.app' }],
+    tagline: 'Wholesale ordering for phone accessory shops.',
+    tags: ['Flutter', 'B2B ordering', 'Catalogue', 'Barcode search'],
+    // TODO: app icon, store links once released, role/client, story
     features: [
-      'Find which nearby pharmacies stock a medicine',
-      'Location-based search with map integration',
-      'Medication reminders for recurring doses',
+      'Catalogue by category with filters and sorting',
+      'Search by product, reference or brand, with a barcode scanner',
+      'Ordering by unit or by carton',
+      'Cart, checkout and order tracking',
+      'Current offers and discounts',
     ],
     caseStudy: {
-      summary:
-        'A rebuilt app that shows which nearby pharmacies stock a given medicine, with reminders for recurring doses.',
-      role: 'Part-time mobile engineer',
-      approach:
-        'Location-based search with map integration, and scheduled local notifications for reminders. Helped scope features with stakeholders.',
-      outcome: 'Owned the release: live on Google Play, App Store submission in review.',
+      summary: 'A B2B ordering app for phone accessory retailers: browse the Hoco catalogue, order by carton and track orders.',
     },
   },
 ];

@@ -121,6 +121,15 @@
   min-width: 0;
   container-type: inline-size;
 }
+.heroPills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.heroStatus {
+  align-self: center;
+}
 .heroPill {
   align-self: flex-start;
   background: var(--color-lime);

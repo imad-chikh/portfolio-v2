@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { projects, projectTones, workIntro } from '@/content/projects';
 import { SectionTitle } from '@/components/ui';
-import { pickTone } from '@/lib/tone';
+import { useCarousel } from '@/hooks/useCarousel';
+import { pad2, pickTone } from '@/lib/tone';
 import { cn } from '@/lib/cn';
 import { projectPath, projectSlugFromPath } from '@/lib/routes';
 import { ProjectCard } from './ProjectCard';
@@ -21,14 +22,27 @@ export function Work() {
   // True when the project was opened from this page, so closing can just go Back.
   const openedHere = useRef(false);
   const trackRef = useRef<HTMLDivElement>(null);
+  const { index, atStart, atEnd, scrollToIndex, scrollByCards } = useCarousel(trackRef, projects.length);
+  const [nudge, setNudge] = useState(false);
 
-  const scroll = (dir: 1 | -1) => {
+  // On touch screens, nudge the cards once when the carousel first comes into
+  // view so it's obvious there is more to swipe through.
+  useEffect(() => {
     const track = trackRef.current;
-    const card = track?.firstElementChild as HTMLElement | null;
-    if (!track || !card) return;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    track.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: 'smooth' });
-  };
+    if (!track || typeof IntersectionObserver === 'undefined') return;
+    if (!window.matchMedia('(max-width: 899px) and (prefers-reduced-motion: no-preference)').matches) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          if (track.scrollLeft < 4) setNudge(true);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(track);
+    return () => io.disconnect();
+  }, []);
 
   const open = (i: number) => {
     openedHere.current = true;
@@ -47,24 +61,31 @@ export function Work() {
     }
   }, []);
 
+  // Rendered next to the title on desktop and in the dots row on phones
+  const arrows = (className: string) => (
+    <div className={cn(styles.arrows, className)}>
+      <button type="button" className={styles.prev} onClick={() => scrollByCards(-1)} disabled={atStart} aria-label="Previous project">
+        ←
+      </button>
+      <button type="button" className={styles.next} onClick={() => scrollByCards(1)} disabled={atEnd} aria-label="Next project">
+        →
+      </button>
+    </div>
+  );
+
   return (
     <section id="work" className={styles.section}>
       <div className={cn('container', styles.head)}>
         <SectionTitle>{workIntro.title}</SectionTitle>
-        <div className={styles.arrows}>
-          <button type="button" className={styles.prev} onClick={() => scroll(-1)} aria-label="Previous project">
-            ←
-          </button>
-          <button type="button" className={styles.next} onClick={() => scroll(1)} aria-label="Next project">
-            →
-          </button>
-        </div>
-        <span className={styles.swipe} aria-hidden>
-          Swipe →
-        </span>
+        {arrows(styles.headArrows)}
       </div>
 
-      <div ref={trackRef} className={styles.track}>
+      <div
+        ref={trackRef}
+        className={cn(styles.track, nudge && styles.nudge)}
+        onAnimationEnd={() => setNudge(false)}
+        onPointerDown={() => setNudge(false)}
+      >
         {projects.map((project, i) => (
           <ProjectCard
             key={project.slug}
@@ -75,6 +96,25 @@ export function Work() {
             onSelect={() => open(i)}
           />
         ))}
+      </div>
+
+      <div className={cn('container', styles.pager)}>
+        <div className={styles.dots}>
+          {projects.map((p, i) => (
+            <button
+              key={p.slug}
+              type="button"
+              className={cn(styles.dot, i === index && styles.dotOn)}
+              onClick={() => scrollToIndex(i)}
+              aria-label={`Show ${p.name}`}
+              aria-current={i === index ? 'true' : undefined}
+            />
+          ))}
+        </div>
+        <span className={styles.count} aria-hidden>
+          {pad2(index + 1)} / {pad2(projects.length)}
+        </span>
+        {arrows(styles.pagerArrows)}
       </div>
 
       <ProjectOverlay projects={projects} index={selected} onClose={close} onChange={change} />

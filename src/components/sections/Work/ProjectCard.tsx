@@ -1,5 +1,5 @@
 import type { Project, Tone } from '@/lib/types';
-import { AppIcon, IconCircle, PhoneMock } from '@/components/ui';
+import { AppIcon, IconCircle, PhoneMock, StatusBadge } from '@/components/ui';
 import { pad2, toneClass } from '@/lib/tone';
 import { cn } from '@/lib/cn';
 import styles from './ProjectCard.module.css';
@@ -25,6 +25,7 @@ export function ProjectCard({ project, index, tone, selected, onSelect }: Projec
       <span className={styles.info}>
         {project.logo && <AppIcon src={project.logo} className={styles.appIcon} />}
         <span className={styles.meta}>{meta}</span>
+        <StatusBadge status={project.status} />
         <span className={styles.name}>{project.name}</span>
         {project.tagline && <span className={styles.tagline}>{project.tagline}</span>}
       </span>

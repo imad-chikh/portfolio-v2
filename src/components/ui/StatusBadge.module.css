@@ -1,0 +1,34 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 5px 12px 5px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Road-barrier stripes */
+.barrier {
+  flex: none;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(-45deg, #f5c518 0 5px, var(--color-ink) 5px 10px);
+  box-shadow: inset 0 0 0 1.5px #f5c518;
+}
+
+@media (max-width: 767px) {
+  .badge {
+    font-size: 11px;
+  }
+  .barrier {
+    width: 24px;
+    height: 14px;
+  }
+}
